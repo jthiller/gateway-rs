@@ -9,7 +9,6 @@ use helium_proto::{
             self, lora_stream_request_v1, lora_stream_response_v1, LoraBeaconReportReqV1,
             LoraStreamRequestV1, LoraStreamResponseV1, LoraWitnessReportReqV1,
         },
-        Channel,
     },
     Message as ProtoMessage,
 };
@@ -18,7 +17,7 @@ use std::sync::Arc;
 use tokio::sync::mpsc;
 use tokio_stream::wrappers::ReceiverStream;
 use tonic::async_trait;
-
+use tonic::transport::Channel;
 // The poc service maintains a re-connectable connection to a remote poc
 // ingester. The service will (re)connect when a poc report send is attempted.
 // It will ensure that the stream_requests rpc is called on the constructed

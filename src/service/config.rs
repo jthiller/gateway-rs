@@ -7,10 +7,10 @@ use helium_proto::{
     services::{
         self,
         iot_config::{GatewayRegionParamsReqV1, GatewayRegionParamsResV1},
-        Channel, Endpoint,
     },
     Message,
 };
+use tonic::transport::{Channel, Endpoint};
 use std::sync::Arc;
 
 type ConfigClient = services::iot_config::GatewayClient<Channel>;

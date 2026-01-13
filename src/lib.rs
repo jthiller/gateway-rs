@@ -24,6 +24,9 @@ pub use keyed_uri::KeyedUri;
 pub use keypair::{Keypair, PublicKey, Sign, Verify};
 pub use packet::{PacketDown, PacketUp};
 pub use settings::Settings;
+pub use helium_proto;
+pub use helium_crypto;
+pub use semtech_udp;
 
 use futures::{Future as StdFuture, Stream as StdStream};
 use std::pin::Pin;
@@ -45,7 +48,7 @@ where
             keypair.as_ref().sign(&data).map_err(crate::Error::from)
         });
     join_handle
-        .map_err(|err| helium_crypto::Error::from(signature::Error::from_source(err)))
+        .map_err(|err| helium_crypto::Error::from(helium_crypto::signature::Error::from_source(err)))
         .await?
 }
 
