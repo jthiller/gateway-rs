@@ -171,6 +171,9 @@ impl Gateway {
             Event::StatReceived(stat, mac) => {
                 debug!(%mac, ?stat, "received stat")
             }
+            Event::DuplicateClient { mac, existing, rejected } => {
+                warn!(%mac, %existing, %rejected, "duplicate packet forwarder source rejected")
+            }
         };
         Ok(())
     }
